@@ -79,7 +79,7 @@ namespace ElementalReactionsMod
             LanguageAPI.Add($"{prefix}ITEM_SOULSEEKER_SHELL_PICKUP", $"Your drones have a chance of attacking with one of your elements.");
             LanguageAPI.Add($"{prefix}ITEM_SOULSEEKER_SHELL_DESCRIPTION", $"Drones gain a {DamageText("10% ") + StackingText("(+10% per stack)")} chance on hit to apply one of your {UtilityText("elements")} on hit.");
             //LanguageAPI.Add($"{prefix}ITEM_SOULSEEKER_SHELL_LORE", "");
-
+            #region Delusion
             LanguageAPI.Add($"{prefix}ITEM_DELUSION_NAME", "Delusion");
             LanguageAPI.Add($"{prefix}ITEM_DELUSION_PICKUP", $"Resonates with a new element on pickup. {DelusionPickup("the Delusion's elemental")}");
             LanguageAPI.Add($"{prefix}ITEM_DELUSION_DESCRIPTION", $"On pickup, {UtilityText("resonate")} with a {UtilityText("random element you don't have")}. {DelusionDescription(DamageText("the Delusion's element"))}");
@@ -112,7 +112,8 @@ namespace ElementalReactionsMod
                 LanguageAPI.Add($"{prefix}ITEM_DELUSION_{elements[i].ToUpper()}_PICKUP", DelusionPickup(elementsColored[i]));
                 LanguageAPI.Add($"{prefix}ITEM_DELUSION_{elements[i].ToUpper()}_DESCRIPTION", DelusionDescription(DamageText(elementsColored[i])));
             }
-
+            #endregion
+            #region Instructor's Tea Cup
             LanguageAPI.Add($"{prefix}ITEM_INSTRUCTORS_TEA_CUP_NAME", "Instructor's Tea Cup");
             string teaCupPickup = "Deal bonus damage from elemental reactions.";
             LanguageAPI.Add($"{prefix}ITEM_INSTRUCTORS_TEA_CUP_PICKUP", teaCupPickup);
@@ -133,7 +134,8 @@ namespace ElementalReactionsMod
                 
                 This peaceful time is a privilege of the instructor, and the embodiment of his authority.
                 """""");
-
+            #endregion
+            #region Moon Wheel
             LanguageAPI.Add($"{prefix}ITEM_MOON_WHEEL_NAME", "Moon Wheel");
             LanguageAPI.Add($"{prefix}ITEM_MOON_WHEEL_PICKUP", "Upgrades the Hydro reactions between Electro, Dendro, and Geo into powerful Lunar Reactions.");
             QualitySupport.AddQualityLanguage($"MOON_WHEEL", true, $"Upgrades the Hydro reactions between Electro, Dendro, and Geo into powerful Lunar Reactions. {QualitySupport.qualityIcon} Lunar Reactions have a chance to double their effects.");
@@ -143,10 +145,10 @@ namespace ElementalReactionsMod
             string moonWheelDescCrystallize = $"{GeoText("Lunar-Crystallize")}: Create a Moondrift. Creating {UtilityText(lunarCrystallizeTriggersToAttack.ToString())} Moondrifts will fire them at nearby enemies, dealing {DamageValueTextRepeat(lunarCrystallizeDamageCoefficient, 3)}.";
             LanguageAPI.Add($"{prefix}ITEM_MOON_WHEEL_DESCRIPTION", $"{moonWheelDescIntro}\n\n{moonWheelDescCharged}\n{moonWheelDescBloom}\n{moonWheelDescCrystallize}");
             QualitySupport.AddQualityLanguage($"MOON_WHEEL", false, $"{moonWheelDescIntro}\n\n{moonWheelDescCharged} {QualitySupport.qualityIcon} {DamageText("{0}%")} {StackingText("(+{0}% per stack)")} chance to strike twice.\n{moonWheelDescBloom} {QualitySupport.qualityIcon} {UtilityText("{0}%")} {StackingText("(+{0}% per stack)")} chance to gain an additional {UtilityText("Verdant Dew")}.\n{moonWheelDescCrystallize} Each Moondrift has a {QualitySupport.qualityIcon} {DamageText("{0}%")} {StackingText("(+{0}% per stack)")} chance to fire twice.",
-                moonWheelQualityChancePerQuality * 1,
-                moonWheelQualityChancePerQuality * 2,
-                moonWheelQualityChancePerQuality * 3,
-                moonWheelQualityChancePerQuality * 4);
+                chancePerQuality * 1,
+                chancePerQuality * 2,
+                chancePerQuality * 3,
+                chancePerQuality * 4);
             LanguageAPI.Add($"{prefix}ITEM_MOON_WHEEL_LORE", """"""
                 Once there was an age when the silver wheel that circled the heavens bathed the world in soothing light. At that time, two brothers stood together before their creation, looking up at the sea of stars.
 
@@ -169,15 +171,36 @@ namespace ElementalReactionsMod
             LanguageAPI.Add($"{prefix}REACTION_LUNAR_BLOOM_NAME", "Lunar-Bloom");
             LanguageAPI.Add($"{prefix}REACTION_LUNAR_CHARGE_NAME", "Lunar-Charge");
             LanguageAPI.Add($"{prefix}REACTION_LUNAR_CRYSTALLIZE_NAME", "Lunar-Crystallize");
-
+            #endregion
+            #region Stellar Linchpin
             LanguageAPI.Add($"{prefix}ITEM_STELLAR_LINCHPIN_NAME", "Stellar Linchpin");
             LanguageAPI.Add($"{prefix}ITEM_STELLAR_LINCHPIN_PICKUP", "Upgrades the Cryo reactions between Electro and Anemo into powerful Stellar Reactions.");
+            QualitySupport.AddQualityLanguage($"STELLAR_LINCHPIN", true, $"Upgrades the Cryo reactions between Electro and Anemo into powerful Stellar Reactions. {QualitySupport.qualityIcon} Stellar Reactions have a chance to start charged.");
             string stellarLinchpinDescIntro = $"Upgrades the {ElectroText("Superconduct")} and {AnemoText("Cryo-Swirl")} reactions into {DamageText("Stellar Reactions")} that can {DamageText("critically strike")}. Increases {DamageText("Stellar Reaction damage")} by {DamageText("0%")} {StackingText("(+" + stellarLinchpinStellarDamagePerStack * 100f + "% per stack)")}.";
             string stellarLinchpinDescConduct = $"{ElectroText("Stellar-Conduct")}: Convert the area around you into a Polestar Field. Dealing {ElectroText()} or {CryoText()} damage within the field stores the dissipated energy, which is then released every {UtilityText(stellarConductInterval + "s")} to deal {DamageValueText(stellarConductMinDamage, stellarConductMaxDamage)} and increase non-elemental damage by {DamageMultiplierText(stellarConductMinDamageMultiplier, stellarConductMaxDamageMultiplier)}.";
             string stellarLinchpinDescSwirl = $"{AnemoText("Stellar Swirl")}: Create a Stellar Vortex which explodes after {UtilityText(stellarSwirlMaxDuration+"s")} for {DamageText($"{stellarSwirlMinDamage * 100f}%")} {CryoText()} {DamageText("damage")}. Continuously triggering {AnemoText("Stellar Swirl")} will upgrade the vortex, dealing {DamageText((stellarSwirlMaxDamage * 100f)+"%")} in a larger radius.";
             LanguageAPI.Add($"{prefix}ITEM_STELLAR_LINCHPIN_DESCRIPTION", $"{stellarLinchpinDescIntro}\n\n{stellarLinchpinDescConduct}\n{stellarLinchpinDescSwirl}");
+            QualitySupport.AddQualityLanguage($"STELLAR_LINCHPIN", false, $"{stellarLinchpinDescIntro}\n\n{stellarLinchpinDescConduct} {QualitySupport.qualityIcon} {DamageText("{0}%")} {StackingText("(+{0}% per stack)")} chance to start half charged.\n{stellarLinchpinDescSwirl} {QualitySupport.qualityIcon} {UtilityText("{0}%")} {StackingText("(+{0}% per stack)")} chance to start in its upgraded form.",
+                chancePerQuality * 1,
+                chancePerQuality * 2,
+                chancePerQuality * 3,
+                chancePerQuality * 4);
+            LanguageAPI.Add($"{prefix}ITEM_STELLAR_LINCHPIN_LORE", """"""
+                It is Her whim by which the mightiest and most prosperous civilizations may be reduced to nothing. We will never be safe so long as She remains looming over us.
+
+                There is no use in seeking to appease Her. Our mere existence is enough to draw Her ire. To resist fate and cling to life as we have is the greatest sin in Her eyes. The time will come when She returns. We will not wait idly until that day.
+
+                Her authority over life and death is fearsome, but not all-encompassing. In the coming battle, the Stellar Linchpin's power will be the key. This power originates from far outside Her reach - outside of the rules She holds control over. 
+                
+                This is not a conflict of opinions or concepts.
+                
+                This is a fight for survival.
+                
+                Only we shall be in control of our fate.
+                """""");
             LanguageAPI.Add($"{prefix}REACTION_STELLAR_CONDUCT_NAME", "Stellar-Conduct");
             LanguageAPI.Add($"{prefix}REACTION_STELLAR_SWIRL_NAME", "Stellar Swirl");
+            #endregion
             #endregion
             #region Events
             LanguageAPI.Add($"{prefix}EVENT_ELEMENTAL_RAIN_HYDRO", "<style=cWorldEvent>The rain is rich with Hydro energy.</style>");

@@ -352,7 +352,7 @@ namespace ElementalReactionsMod.Items
                         {
                             pickupIndex = delusionOptions[0].pickup.pickupIndex
                         },
-                        artifactFlag = GenericPickupController.PickupArtifactFlag.DELUSION, // Haha, Delusion. Prevents command from rerolling it
+                        artifactFlag = GenericPickupController.PickupArtifactFlag.Delusion, // Haha, Delusion. Prevents command from rerolling it
                     };
                     PickupDropletController.CreatePickupDroplet(pickupInfo, pickupInfo.position, Vector3.up * 20f);
                     transformTimeStamp += 1f;

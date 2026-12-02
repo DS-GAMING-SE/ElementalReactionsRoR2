@@ -46,6 +46,33 @@ namespace ElementalReactionsMod.Items
                 }
             };
             Content.AddCraftableDef(moonWheel);
+            CraftableDef stellarLinchpin = ScriptableObject.CreateInstance<CraftableDef>();
+            (stellarLinchpin as ScriptableObject).name = "cdElementalReactionsStellarLinchpin";
+            stellarLinchpin.pickup = Items.stellarLinchpin;
+            stellarLinchpin.recipes = new Recipe[]
+            {
+                new Recipe()
+                {
+                    ingredients = new RecipeIngredient[]
+                    {
+                        new RecipeIngredient()
+                        {
+                            requiredTags = [DelusionManager.delusionItemTag],
+                            itemTier = ItemTier.Lunar,
+                            type = IngredientTypeIndex.AnyItem,
+                            forbiddenTags = []
+                        },
+                        new RecipeIngredient()
+                        {
+                            requiredTags = [],
+                            itemTier = ItemTier.Boss,
+                            type = IngredientTypeIndex.AnyItem,
+                            forbiddenTags = [ItemTag.WorldUnique, ItemTag.ObjectiveRelated]
+                        }
+                    }
+                }
+            };
+            Content.AddCraftableDef(stellarLinchpin);
             CraftableDef instructorsTeaCup = ScriptableObject.CreateInstance<CraftableDef>();
             (instructorsTeaCup as ScriptableObject).name = "cdElementalReactionsInstructorsTeaCup";
             instructorsTeaCup.pickup = Items.instructorsTeaCup;
@@ -68,7 +95,6 @@ namespace ElementalReactionsMod.Items
                         }
                     ]
                 }
-#if DEBUG
                 ,
                 new()
                 {
@@ -87,7 +113,6 @@ namespace ElementalReactionsMod.Items
                         }
                     ]
                 }
-#endif
             ];
             Content.AddCraftableDef(instructorsTeaCup);
             #region Delusion Conversion

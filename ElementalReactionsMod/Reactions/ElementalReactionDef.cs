@@ -102,7 +102,7 @@ namespace ElementalReactionsMod.Reactions
             overload.onElementalReactionTriggered += (element1, element2, victim, ref damage, ref addedDamage) =>
             {
                 EffectManager.SimpleEffect(overloadEffect.WaitForCompletion(), damage.position, Quaternion.identity, true);
-                DamageTypeCombo damageType = new DamageTypeCombo(DamageType.AOE, DamageTypeExtended.FireNoIgnite, DamageSource.NoneSpecified);
+                DamageTypeCombo damageType = DamageTypeExtended.FireNoIgnite;
                 damageType.AddModdedDamageType(DamageTypes.elementalReactionDamageType);
                 Util.CreateBlastAttack(damage, overloadDamageCoefficient * damage.procCoefficient, genericReactionExplosionRadius, genericReactionProcCoefficient, damageType, 1000f).Fire();
             };
@@ -112,7 +112,7 @@ namespace ElementalReactionsMod.Reactions
             {
                 if (victim && victim.healthComponent && victim.healthComponent.alive && !victim.healthComponent.body.HasBuff(Buffs.electroChargeBuff))
                 {
-                    DotController.InflictDot(victim.gameObject, damage.attacker, damage.inflictedHurtbox, ElectroChargedDot.electroChargeDot, float.MaxValue);
+                    DotController.InflictDot(victim.gameObject, damage.attacker, damage.inflictedHurtbox, default, ElectroChargedDot.electroChargeDot, float.MaxValue);
                 }
             };
             electroCharge.baseFirstReactionCoefficient = 0f;
@@ -133,7 +133,7 @@ namespace ElementalReactionsMod.Reactions
             superconduct.onElementalReactionTriggered += (element1, element2, victim, ref damage, ref addedDamage) =>
             {
                 EffectManager.SimpleEffect(superconductEffect.WaitForCompletion(), damage.position, Quaternion.identity, true);
-                DamageTypeCombo damageType = DamageType.AOE;
+                DamageTypeCombo damageType = new DamageTypeCombo();
                 damageType.AddModdedDamageType(DamageTypes.elementalReactionDamageType);
                 damageType.AddModdedDamageType(DamageTypes.superconductDamageType);
                 Util.CreateBlastAttack(damage, superconductDamageCoefficient * damage.procCoefficient, genericReactionExplosionRadius, genericReactionProcCoefficient, damageType, 0f).Fire();
@@ -149,7 +149,7 @@ namespace ElementalReactionsMod.Reactions
                     rotation = Quaternion.identity,
                     genericUInt = (uint)swirledElement.index
                 }, true);
-                DamageTypeCombo damageType = DamageType.AOE;
+                DamageTypeCombo damageType = new DamageTypeCombo();
                 damageType.SetElement(swirledElement.index);
                 damageType.AddModdedDamageType(DamageTypes.elementalReactionDamageType);
                 Util.CreateBlastAttack(damage, swirlDamageCoefficient * damage.procCoefficient, genericReactionExplosionRadius, genericReactionProcCoefficient, damageType, 200f).Fire();
@@ -184,12 +184,12 @@ namespace ElementalReactionsMod.Reactions
                     if ((victim.healthComponent.body.HasBuff(DLC2Content.Buffs.Oiled) || ignitionTank > 0))
                     {
                         Util.RemoveDot(DotController.FindDotController(victim.gameObject), BurningDot.burningDot);
-                        DotController.InflictDot(victim.gameObject, damage.attacker, damage.inflictedHurtbox, BurningDot.strongBurningDot, float.MaxValue,
+                        DotController.InflictDot(victim.gameObject, damage.attacker, damage.inflictedHurtbox, default, BurningDot.strongBurningDot, float.MaxValue,
                             (1 + 3 * (victim.healthComponent.body.HasBuff(DLC2Content.Buffs.Oiled) ? 1 + ignitionTank : ignitionTank)));
                     }
                     else if (!victim.healthComponent.body.HasBuff(Buffs.burningBuff))
                     {
-                        DotController.InflictDot(victim.gameObject, damage.attacker, damage.inflictedHurtbox, BurningDot.burningDot, float.MaxValue);
+                        DotController.InflictDot(victim.gameObject, damage.attacker, damage.inflictedHurtbox, default, BurningDot.burningDot, float.MaxValue);
                     }
                 }
             };
@@ -244,7 +244,7 @@ namespace ElementalReactionsMod.Reactions
                     {
                         GenericElementEffectComponent.SpawnActivatedEffect(damage.attacker.transform, ParentEffectToItemDisplay.ItemDisplayParent.MoonWheel, electroElement.index, 0.7f, true);
                     }
-                    DotController.InflictDot(victim.gameObject, damage.attacker, damage.inflictedHurtbox, ElectroChargedDot.lunarChargeDot, float.MaxValue);
+                    DotController.InflictDot(victim.gameObject, damage.attacker, damage.inflictedHurtbox, default, ElectroChargedDot.lunarChargeDot, float.MaxValue);
                 }
             };
             lunarCharge.baseFirstReactionCoefficient = 0f;
@@ -260,7 +260,7 @@ namespace ElementalReactionsMod.Reactions
                 {
                     if (ElementalReactionsPlugin.qualityModExists && attackerBody.inventory)
                     {
-                        if (attackerBody.GetBuffCount(Buffs.lunarBloomBuff) < lunarBloomVerdantDewCap && RoR2.Util.CheckRoll(attackerBody.inventory.GetMoonWheelQualityChance(), attackerBody.master))
+                        if (attackerBody.GetBuffCount(Buffs.lunarBloomBuff) < lunarBloomVerdantDewCap && RoR2.Util.CheckRoll(attackerBody.inventory.GetQualityChance(Items.Items.moonWheel), attackerBody.master))
                         {
                             attackerBody.AddBuff(Buffs.lunarBloomBuff);
                             if (attackerBody.GetBuffCount(Buffs.lunarBloomBuff) >= lunarBloomVerdantDewCap)

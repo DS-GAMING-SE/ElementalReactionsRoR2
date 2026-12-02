@@ -39,7 +39,7 @@ This mod also adds a few new items that interact with the elements.
 - [LookingGlass](https://thunderstore.io/package/DropPod/LookingGlass/)
 - [RiskOfOptions](https://thunderstore.io/package/Rune580/Risk_Of_Options/)
 - [Quality](https://thunderstore.io/package/Goorakh/Quality/)
-	- Instructor's Tea Cup and Moon Wheel have quality variants
+	- Instructor's Tea Cup, Moon Wheel, and Stellar Linchpin have quality variants
 - [ZetAspects](https://thunderstore.io/c/riskofrain2/p/William758/ZetAspects/)
 	- ZetAspects elite aspects (like normal aspects) grant elemental power
 - [Starstorm 2](https://thunderstore.io/package/TeamMoonstorm/Starstorm2/)

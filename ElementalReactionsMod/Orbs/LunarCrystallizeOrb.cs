@@ -18,7 +18,7 @@ namespace ElementalReactionsMod.Orbs
             int fireCount = StaticValues.lunarCrystallizeTriggersToAttack;
             if (ElementalReactionsPlugin.qualityModExists && attacker.inventory)
             {
-                float chance = attacker.inventory.GetMoonWheelQualityChance();
+                float chance = attacker.inventory.GetQualityChance(Items.Items.moonWheel);
                 for (int i = 0; i < StaticValues.lunarCrystallizeTriggersToAttack; i++)
                 {
                     if (RoR2.Util.CheckRoll(chance, attacker.master))

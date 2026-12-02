@@ -71,10 +71,10 @@
         public const int instructorsTeaCupQualityDuration = 5;
         public const int instructorsTeaCupQualityDurationPerQuality = 3;
 
+        public const float chancePerQuality = 25f;
+
         #region Moon Wheel / Lunar Reactions
         public const float moonWheelLunarDamagePerStack = 0.5f;
-
-        public const float moonWheelQualityChancePerQuality = 25f;
 
         public const float lunarChargeDamageCoefficient = 6f;
         public const float lunarChargeTimeBetweenAttacks = 1.5f;

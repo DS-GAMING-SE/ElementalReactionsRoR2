@@ -81,7 +81,7 @@ namespace ElementalReactionsMod.Reactions
                 {
                     CreateLunarChargedLightning(damage.attackerObject, team, damage.totalDamage, attackerBody ? attackerBody.RollCrit() : false, damagePosition);
 
-                    if (ElementalReactionsPlugin.qualityModExists && attackerBody && attackerBody.inventory && RoR2.Util.CheckRoll(attackerBody.inventory.GetMoonWheelQualityChance(), attackerBody.master))
+                    if (ElementalReactionsPlugin.qualityModExists && attackerBody && attackerBody.inventory && RoR2.Util.CheckRoll(attackerBody.inventory.GetQualityChance(Items.Items.moonWheel), attackerBody.master))
                     {
                         self.victimBody.StartCoroutine(LunarChargedQualityStrikeTwice(damage.attackerObject, team, damage.totalDamage, attackerBody.RollCrit(), self.victimBody, damage.hitHurtBox));
                     }

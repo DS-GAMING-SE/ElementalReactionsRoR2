@@ -1,8 +1,24 @@
 # Changelog
 
+## v2.1.0
+- (Crafting) Added a Wandering CHEF recipe for creating a Stellar Linchpin
+
+- (= Change) Adjusted some damage types and attack filtering to make a bit more sense
+
+- (Logbook) Wrote the logbook for the Stellar Linchpin item
+
+- (Compatibility) Added Quality support to the Stellar Linchpin item
+
+- (Compatibility) Added elements to more of the Hallowed Concepts enemies and some of Mithrix's Karma mechanics
+
+*Mithrix has always had the ability to proc Lunar reactions but never had the elements in his moveset to do so. That has changed. Consider this a buff to Karma Mithrix*
+
 ## v2.0.1
 
-- (Bug Fix) Fixed a rare problem that would cause errors every frame forever. *I don't even know how this happened, what the trigger is, or why this has not happened before. This isn't even related to any of the new stuff in the update. I just null check harder*
+- (Bug Fix) Fixed a rare problem that would cause errors every frame forever. 
+
+*I don't even know how this happened, what the trigger is, or why this has not happened before. This isn't even related to any of the new stuff in the update. I just null check harder*
+
 - (Logs) Removed some debug logs from Stellar Swirl
 
 ## v2.0.0

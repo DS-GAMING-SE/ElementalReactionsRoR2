@@ -115,7 +115,6 @@ namespace ElementalReactionsMod
             if (isReaction)
             {
                 damageType.AddModdedDamageType(DamageTypes.elementalReactionDamageType);
-                damageType |= DamageType.AOE;
             }
             return CreateBlastAttack(damageInfo.attacker, characterBody ? characterBody.teamComponent.teamIndex : TeamComponent.GetObjectTeam(damageInfo.attacker), characterBody ? characterBody.damage * damage : damage * Run.instance.teamlessDamageCoefficient, false, radius, BlastAttack.FalloffModel.None, proc, damageType, damageInfo.position, force);
         }
@@ -124,7 +123,7 @@ namespace ElementalReactionsMod
             CharacterBody characterBody = damageInfo.attacker ? damageInfo.attacker.GetComponent<CharacterBody>() : null;
             return CreateBlastAttack(damageInfo.attacker, characterBody ? characterBody.teamComponent.teamIndex : TeamComponent.GetObjectTeam(damageInfo.attacker), characterBody ? characterBody.damage * damage : damage * Run.instance.teamlessDamageCoefficient, false, radius, BlastAttack.FalloffModel.None, proc, damageType, damageInfo.position, force);
         }
-        public static BlastAttack CreateBlastAttack(GameObject attacker, TeamIndex team, float damage, bool crit, float radius, BlastAttack.FalloffModel falloff, float proc, DamageTypeCombo damageType, Vector3 position, float force)
+        public static BlastAttack CreateBlastAttack(GameObject attacker, TeamIndex team, float damage, bool crit, float radius, BlastAttack.FalloffModel falloff, float proc, DamageTypeCombo damageType, Vector3 position, float force, AttackerFiltering attackFiltering = AttackerFiltering.Default)
         {
             BlastAttack blastAttack = new BlastAttack
             {
@@ -139,7 +138,7 @@ namespace ElementalReactionsMod
                 damageType = damageType,
                 position = position,
                 baseForce = force,
-                attackerFiltering = AttackerFiltering.NeverHitSelf
+                attackerFiltering = attackFiltering
             };
             return blastAttack;
         }
@@ -278,6 +277,7 @@ namespace ElementalReactionsMod
                 count = QualitySupport.GetItemCountTotalQuality(inventory, item);
             }
             if (item == Items.Items.moonWheel) count += inventory.GetItemCountEffective(Items.MoonWheel.hiddenMoonWheel);
+            if (item == Items.Items.stellarLinchpin) count += inventory.GetItemCountEffective(Items.StellarLinchpin.hiddenStellarLinchpin);
             return count;
         }
 

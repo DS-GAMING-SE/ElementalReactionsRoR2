@@ -152,8 +152,36 @@ namespace ElementalReactionsMod.Loadout
             CreateLoadout("BigMushBody", dendroElement, dendroElement, dendroElement, dendroElement);
             CreateLoadout("WallShrumMainSection", dendroElement, dendroElement, dendroElement, dendroElement, dendroElement);
             CreateLoadout("PlantMushBody", dendroElement, dendroElement, dendroElement, dendroElement);
-            // lynx totem and whatever the shadow lynx are
-            // Add linchpin to anima harvester and prov? stellar swirl?
+
+            CreateLoadout("ReaperBossBody", physicalElement, physicalElement, anemoElement, physicalElement);
+            CreateLoadout("ReaperBossMalachiteBody", physicalElement, physicalElement, anemoElement, physicalElement);
+            AddStellarLinchpin(CreateLoadout("ProvBody", anemoElement, anemoElement, anemoElement, cryoElement));
+            AddStellarLinchpin(CreateLoadout("ProvidenceShadowCloneBody", cryoElement, cryoElement, cryoElement, cryoElement));
+            CreateLoadout("GildedWurmLaserBody", pyroElement, pyroElement, pyroElement, pyroElement);
+            CreateLoadout("GildedWurmOrbBody", electroElement, electroElement, electroElement, electroElement);
+            AddStellarLinchpin(CreateLoadout("ProvDesperationBody", anemoElement, anemoElement, anemoElement, cryoElement));
+            AddStellarLinchpin(CreateLoadout("ProvidenceShadowCloneLasorBody", cryoElement, cryoElement, cryoElement, cryoElement));
+            AddStellarLinchpin(CreateLoadout("ProvFinalBody", anemoElement, anemoElement, anemoElement, anemoElement));
+
+            // Karma Mithrix
+            AddElementToProjectile(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Brother_Karma.KarmaSpikeXXSmall_prefab, geoElement);
+            AddElementToProjectile(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Brother_Karma.KarmaSpikeXSmall_prefab, geoElement);
+            AddElementToProjectile(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Brother_Karma.KarmaSpikeSmall_prefab, geoElement);
+            AddElementToProjectile(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Brother_Karma.KarmaSpikeStandard_prefab, geoElement);
+
+            AddElementToProjectile(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Brother_Karma.KarmaBomb_prefab, geoElement);
+
+            AddElementToProjectile(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Brother_Karma.LunarCrawlerWeaponSlam_prefab, electroElement);
+            AddElementToProjectile(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Brother_Karma.LunarCrawlerLeft_prefab, electroElement);
+            AddElementToProjectile(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Brother_Karma.LunarCrawlerRight_prefab, electroElement);
+
+            RoR2.ContentManagement.AssetAsyncReferenceManager<GameObject>.LoadAsset(new AssetReferenceT<GameObject>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Brother.BrotherMeteorStorm_prefab)).Completed += x =>
+            {
+                if (x.Result.TryGetComponent<MeteorStormController>(out var meteor))
+                {
+                    meteor.blastDamageType.SetElement(geoElement.index);
+                }
+            };
 
             // Enemies Returns
             if (BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey("com.Viliger.EnemiesReturns"))

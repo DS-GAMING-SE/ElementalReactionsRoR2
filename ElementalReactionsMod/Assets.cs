@@ -621,7 +621,7 @@ namespace ElementalReactionsMod
             #endregion
 
             #region Items
-            visionMaterial = AssetAsyncReferenceManager<Material>.LoadAsset(AssetReferences.visionHolderMaterial).WaitForCompletion();
+            visionMaterial = Addressables.LoadAssetAsync<Material>(AssetReferences.visionHolderMaterial).WaitForCompletion();
             visionMaterial.SetHopooMaterial().Specular(0.4f, 3f, false);
             visionMaterial.SetNormal(1.3f);
             visionMaterial.SetFloat("_RampInfo", 1);
@@ -835,43 +835,43 @@ namespace ElementalReactionsMod
 
             EnemyLunarChargeInstance.warningPrefab = PrefabAPI.InstantiateClone(AssetAsyncReferenceManager<GameObject>.LoadAsset(new AssetReferenceT<GameObject>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC2_meridian_DisableSkillsLightning.LightningStrikePredictionEffect_prefab)).WaitForCompletion(), "LunarChargeWarningEffect");
             EnemyLunarChargeInstance.warningPrefab.AddComponent<NetworkIdentity>();
-            var retimer = EnemyLunarChargeInstance.warningPrefab.GetComponent<EffectRetimer>();
-            retimer.objectScaleCurves = null;
-            var light = EnemyLunarChargeInstance.warningPrefab.transform.GetChild(0).GetComponent<Light>();
-            light.color = new Color(0.6f, 0.3f, 1f);
-            light.intensity = 10f;
+            var enemyLunarChargeWarningRetimer = EnemyLunarChargeInstance.warningPrefab.GetComponent<EffectRetimer>();
+            enemyLunarChargeWarningRetimer.objectScaleCurves = null;
+            var enemyLunarChargeWarningLight = EnemyLunarChargeInstance.warningPrefab.transform.GetChild(0).GetComponent<Light>();
+            enemyLunarChargeWarningLight.color = new Color(0.6f, 0.3f, 1f);
+            enemyLunarChargeWarningLight.intensity = 10f;
 
-            var wall = EnemyLunarChargeInstance.warningPrefab.transform.GetChild(1);
-            GameObject.Destroy(wall.GetComponent<ObjectScaleCurve>());
-            var wallRenderer = wall.GetComponent<MeshRenderer>();
-            Material wallMat = new Material(wall.GetComponent<MeshRenderer>().sharedMaterial);
-            wallMat.SetTexture(remapTexKey, electroRamp);
-            wallRenderer.sharedMaterial = wallMat;
-            var wallGlowRenderer = wall.transform.GetChild(0).GetComponent<ParticleSystemRenderer>();
-            Material wallGlowMat = new Material(wallGlowRenderer.sharedMaterial);
-            wallGlowMat.SetColor(tintColorKey, new Color(1f, 0.5f, 2f));
-            wallGlowRenderer.sharedMaterial = wallGlowMat;
-            GameObject.Destroy(wall.transform.Find("Cube").gameObject); // getting rid of the super tall cylinder part
+            var enemyLunarChargeWarningWall = EnemyLunarChargeInstance.warningPrefab.transform.GetChild(1);
+            GameObject.Destroy(enemyLunarChargeWarningWall.GetComponent<ObjectScaleCurve>());
+            var enemyLunarChargeWarningWallRenderer = enemyLunarChargeWarningWall.GetComponent<MeshRenderer>();
+            Material enemyLunarChargeWarningWallMat = new Material(enemyLunarChargeWarningWall.GetComponent<MeshRenderer>().sharedMaterial);
+            enemyLunarChargeWarningWallMat.SetTexture(remapTexKey, electroRamp);
+            enemyLunarChargeWarningWallRenderer.sharedMaterial = enemyLunarChargeWarningWallMat;
+            var enemyLunarChargeWarningWallGlowRenderer = enemyLunarChargeWarningWall.transform.GetChild(0).GetComponent<ParticleSystemRenderer>();
+            Material enemyLunarChargeWarningWallGlowMat = new Material(enemyLunarChargeWarningWallGlowRenderer.sharedMaterial);
+            enemyLunarChargeWarningWallGlowMat.SetColor(tintColorKey, new Color(1f, 0.5f, 2f));
+            enemyLunarChargeWarningWallGlowRenderer.sharedMaterial = enemyLunarChargeWarningWallGlowMat;
+            GameObject.Destroy(enemyLunarChargeWarningWall.transform.Find("Cube").gameObject); // getting rid of the super tall cylinder part
 
             // don't get the decal from team indicator, there is no team
-            var decalObject = new GameObject("LunarChargeWarningDecal", typeof(MeshFilter), typeof(Decal), typeof(AnimateShaderAlpha), typeof(MeshRenderer));
-            decalObject.transform.SetParent(EnemyLunarChargeInstance.warningPrefab.transform);
-            decalObject.transform.localPosition = Vector3.zero;
-            decalObject.transform.localScale = new Vector3(1.6f, 1.6f, 1.6f);
-            decalObject.GetComponent<MeshFilter>().sharedMesh = AssetAsyncReferenceManager<Mesh>.LoadAsset(new AssetReferenceT<Mesh>(RoR2BepInExPack.GameAssetPathsBetter.Decalicious.DecalCube_asset)).WaitForCompletion();
+            var enemyLunarChargeWarningDecalObject = new GameObject("LunarChargeWarningDecal", typeof(MeshFilter), typeof(Decal), typeof(AnimateShaderAlpha), typeof(MeshRenderer));
+            enemyLunarChargeWarningDecalObject.transform.SetParent(EnemyLunarChargeInstance.warningPrefab.transform);
+            enemyLunarChargeWarningDecalObject.transform.localPosition = Vector3.zero;
+            enemyLunarChargeWarningDecalObject.transform.localScale = new Vector3(1.6f, 1.6f, 1.6f);
+            enemyLunarChargeWarningDecalObject.GetComponent<MeshFilter>().sharedMesh = AssetAsyncReferenceManager<Mesh>.LoadAsset(new AssetReferenceT<Mesh>(RoR2BepInExPack.GameAssetPathsBetter.Decalicious.DecalCube_asset)).WaitForCompletion();
 
-            var decal = decalObject.GetComponent<Decal>();
-            decal.RenderMode = Decal.DecalRenderMode.Deferred;
-            decal.DrawAlbedo = true;
-            decal.DrawNormalAndGloss = false;
-            decal.Material = lunarDecal;
-            decal.Fade = 1f;
-            var decalAlpha = decal.gameObject.GetComponent<AnimateShaderAlpha>();
-            decalAlpha.decal = decal;
-            decalAlpha.alphaCurve = AnimationCurve.Linear(0, 0, 1f, 1f);
-            decalAlpha.timeMax = 0.75f;
-            retimer.animateShaderAlphas.Add(decalAlpha);
-            decal.GetComponent<MeshRenderer>().sharedMaterial = lunarDecal;
+            var enemyLunarChargeWarningDecal = enemyLunarChargeWarningDecalObject.GetComponent<Decal>();
+            enemyLunarChargeWarningDecal.RenderMode = Decal.DecalRenderMode.Deferred;
+            enemyLunarChargeWarningDecal.DrawAlbedo = true;
+            enemyLunarChargeWarningDecal.DrawNormalAndGloss = false;
+            enemyLunarChargeWarningDecal.Material = lunarDecal;
+            enemyLunarChargeWarningDecal.Fade = 1f;
+            var enemyLunarChargeWarningDecalAlpha = enemyLunarChargeWarningDecal.gameObject.GetComponent<AnimateShaderAlpha>();
+            enemyLunarChargeWarningDecalAlpha.decal = enemyLunarChargeWarningDecal;
+            enemyLunarChargeWarningDecalAlpha.alphaCurve = AnimationCurve.Linear(0, 0, 1f, 1f);
+            enemyLunarChargeWarningDecalAlpha.timeMax = 0.75f;
+            enemyLunarChargeWarningRetimer.animateShaderAlphas.Add(enemyLunarChargeWarningDecalAlpha);
+            enemyLunarChargeWarningDecal.GetComponent<MeshRenderer>().sharedMaterial = lunarDecal;
 
             EnemyLunarChargeInstance.warningPrefab.transform.GetChild(2).GetComponent<ParticleSystemRenderer>().trailMaterial = electroTrailMaterial;
 
@@ -930,33 +930,32 @@ namespace ElementalReactionsMod
                 AddNewEffectDef(x.Result, "Play_seeker_skill4_win");
             };
 
-            AssetAsyncReferenceManager<GameObject>.LoadAsset(AssetReferences.lunarCrystallizeController).Completed += x =>
-            {
-                Material moondrift = new Material(AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Grandparent.matGrandParentSunCore_mat)).WaitForCompletion());
-                moondrift.SetTexture(remapTexKey, AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC1_Common_ColorRamps.texRampConstructLaserTypeB_png)).WaitForCompletion());
-                moondrift.SetFloat(boostKey, 1.5f);
-                moondrift.SetFloat(alphaBoostKey, 7f);
-                moondrift.SetFloat(alphaBiasKey, 0.5f);
-                moondrift.SetFloat("_FresnelPower", -1f);
+            GameObject lunarCrystallizeController = AssetAsyncReferenceManager<GameObject>.LoadAsset(AssetReferences.lunarCrystallizeController).WaitForCompletion();
+            Material lunarCrystallizeControllerMoondrift = new Material(AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Grandparent.matGrandParentSunCore_mat)).WaitForCompletion());
+            lunarCrystallizeControllerMoondrift.SetTexture(remapTexKey, AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC1_Common_ColorRamps.texRampConstructLaserTypeB_png)).WaitForCompletion());
+            lunarCrystallizeControllerMoondrift.SetFloat(boostKey, 1.5f);
+            lunarCrystallizeControllerMoondrift.SetFloat(alphaBoostKey, 7f);
+            lunarCrystallizeControllerMoondrift.SetFloat(alphaBiasKey, 0.5f);
+            lunarCrystallizeControllerMoondrift.SetFloat("_FresnelPower", -1f);
 
-                Material glow = new Material(AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC2_Items_ExtraStatsOnLevelUp.matBeadsEnlightenGlow_mat)).WaitForCompletion());
-                glow.SetColor(tintColorKey, new Color(1f, 0.5f, 0.3f));
-                glow.SetTextureScale(mainTexKey, new Vector2(1, 0.5f));
-                glow.SetTextureOffset(mainTexKey, new Vector2(0, 0.5f));
-                glow.SetTextureScale(cloud2TexKey, new Vector2(5, -0.6f));
-                glow.SetTextureOffset(cloud2TexKey, new Vector2(0, 0.6f));
-                glow.SetFloat(boostKey, 1f);
-                glow.SetFloat(alphaBoostKey, 0.5f);
-                glow.SetFloat("_FresnelPower", 0f);
+            Material lunarCrystallizeControllerGlow = new Material(AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC2_Items_ExtraStatsOnLevelUp.matBeadsEnlightenGlow_mat)).WaitForCompletion());
+            lunarCrystallizeControllerGlow.SetColor(tintColorKey, new Color(1f, 0.5f, 0.3f));
+            lunarCrystallizeControllerGlow.SetTextureScale(mainTexKey, new Vector2(1, 0.5f));
+            lunarCrystallizeControllerGlow.SetTextureOffset(mainTexKey, new Vector2(0, 0.5f));
+            lunarCrystallizeControllerGlow.SetTextureScale(cloud2TexKey, new Vector2(5, -0.6f));
+            lunarCrystallizeControllerGlow.SetTextureOffset(cloud2TexKey, new Vector2(0, 0.6f));
+            lunarCrystallizeControllerGlow.SetFloat(boostKey, 1f);
+            lunarCrystallizeControllerGlow.SetFloat(alphaBoostKey, 0.5f);
+            lunarCrystallizeControllerGlow.SetFloat("_FresnelPower", 0f);
 
-                var controller = x.Result.AddComponent<LunarCrystallizeController>();
-                controller.moondrift1 = x.Result.transform.GetChild(0).GetChild(0).gameObject;
-                CreateMoondrift(controller.moondrift1, moondrift, glow);
-                controller.moondrift2 = x.Result.transform.GetChild(1).GetChild(0).gameObject;
-                CreateMoondrift(controller.moondrift2, moondrift, glow);
-                controller.moondrift3 = x.Result.transform.GetChild(2).GetChild(0).gameObject;
-                CreateMoondrift(controller.moondrift3, moondrift, glow);
-            };
+            var lunarCrystallizeControllerController = lunarCrystallizeController.AddComponent<LunarCrystallizeController>();
+            lunarCrystallizeControllerController.moondrift1 = lunarCrystallizeController.transform.GetChild(0).GetChild(0).gameObject;
+            CreateMoondrift(lunarCrystallizeControllerController.moondrift1, lunarCrystallizeControllerMoondrift, lunarCrystallizeControllerGlow);
+            lunarCrystallizeControllerController.moondrift2 = lunarCrystallizeController.transform.GetChild(1).GetChild(0).gameObject;
+            CreateMoondrift(lunarCrystallizeControllerController.moondrift2, lunarCrystallizeControllerMoondrift, lunarCrystallizeControllerGlow);
+            lunarCrystallizeControllerController.moondrift3 = lunarCrystallizeController.transform.GetChild(2).GetChild(0).gameObject;
+            CreateMoondrift(lunarCrystallizeControllerController.moondrift3, lunarCrystallizeControllerMoondrift, lunarCrystallizeControllerGlow);
+
             AssetAsyncReferenceManager<GameObject>.LoadAsset(AssetReferences.lunarCrystallizeActivatedEffect).Completed += x =>
             {
                 EffectComponent effect = x.Result.AddComponent<EffectComponent>();
@@ -1099,53 +1098,51 @@ namespace ElementalReactionsMod
 
             Content.AddProjectilePrefab(ElementalReactionManager.stellarSwirlProjectilePrefab);
 
-            AssetAsyncReferenceManager<GameObject>.LoadAsset(AssetReferences.stellarSwirlVortex1Effect).Completed += x =>
-            {
-                EffectComponent effect = x.Result.AddComponent<EffectComponent>();
-                effect.positionAtReferencedTransform = true;
-                effect.parentToReferencedTransform = false;
-                VFXAttributes vfx = x.Result.AddComponent<VFXAttributes>();
-                vfx.vfxPriority = VFXAttributes.VFXPriority.Always;
-                vfx.vfxIntensity = VFXAttributes.VFXIntensity.Medium;
-                vfx.DoNotPool = false;
-                StellarSwirlProjectileGhost ghostController = x.Result.AddComponent<StellarSwirlProjectileGhost>();
+            GameObject stellarSwirlVortexEffect = AssetAsyncReferenceManager<GameObject>.LoadAsset(AssetReferences.stellarSwirlVortex1Effect).WaitForCompletion();
+            EffectComponent stellarSwirlVortexEffectEff = stellarSwirlVortexEffect.AddComponent<EffectComponent>();
+            stellarSwirlVortexEffectEff.positionAtReferencedTransform = true;
+            stellarSwirlVortexEffectEff.parentToReferencedTransform = false;
+            VFXAttributes stellarSwirlVortexEffectVFX = stellarSwirlVortexEffect.AddComponent<VFXAttributes>();
+            stellarSwirlVortexEffectVFX.vfxPriority = VFXAttributes.VFXPriority.Always;
+            stellarSwirlVortexEffectVFX.vfxIntensity = VFXAttributes.VFXIntensity.Medium;
+            stellarSwirlVortexEffectVFX.DoNotPool = false;
+            StellarSwirlProjectileGhost stellarSwirlVortexEffectGhostController = stellarSwirlVortexEffect.AddComponent<StellarSwirlProjectileGhost>();
 
-                x.Result.AddComponent<ProjectileGhostController>();
+            stellarSwirlVortexEffect.AddComponent<ProjectileGhostController>();
 
-                var stellarSwirlStar = x.Result.transform.GetChild(0);
-                var stellarSwirlOrb = x.Result.transform.GetChild(1);
-                stellarSwirlOrb.gameObject.AddComponent<RotateObject>().rotationSpeed = new Vector3(0, 30, 0);
-                stellarSwirlStar.GetComponent<MeshRenderer>().sharedMaterials = [stellarStarInteriorMat, stellarStarExteriorMat];
-                ghostController.starScaleCurve = stellarSwirlStar.gameObject.AddComponent<ObjectScaleCurve>();
-                ghostController.starScaleCurve.timeMax = 0.35f;
-                ghostController.starScaleCurve.useOverallCurveOnly = true;
-                ghostController.starScaleCurve.overallCurve = AnimationCurve.EaseInOut(0, 1f, 1f, 1.1f);
-                ghostController.starScaleCurve.enabled = false;
-                ghostController.starScaleCurve.resetOnDisable = true;
-                Material orbMat = new Material(AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Mage.matMageIce_mat)).WaitForCompletion());
-                orbMat.SetInt("_Cull", 0);
-                StellarSwirlProjectileGhost.upgradedOrbMaterial = new Material(orbMat);
-                orbMat.SetFloat("_FresnelBoost", 2f);
-                orbMat.SetColor("_Color", new Color(0.68f, 0.72f, 1f)); // for upgraded, don't change tint or fresnel boost
-                StellarSwirlProjectileGhost.orbMaterial = orbMat;
-                ghostController.orbRenderer = stellarSwirlOrb.GetComponent<MeshRenderer>();
-                ghostController.orbRenderer.sharedMaterial = orbMat;
-                ghostController.orbScaleCurve = stellarSwirlOrb.gameObject.AddComponent<ObjectScaleCurve>();
-                ghostController.orbScaleCurve.timeMax = 0.2f;
-                ghostController.orbScaleCurve.useOverallCurveOnly = true;
-                ghostController.orbScaleCurve.overallCurve = AnimationCurve.EaseInOut(0, 1f, 1f, 1.2f);
-                ghostController.orbScaleCurve.enabled = false;
-                ghostController.orbScaleCurve.resetOnDisable = true;
-                var orbCurve = stellarSwirlOrb.gameObject.AddComponent<ObjectScaleCurve>();
-                orbCurve.timeMax = 0.3f;
-                orbCurve.useOverallCurveOnly = true;
-                orbCurve.overallCurve = AnimationCurve.EaseInOut(0, 0.65f, 1f, 1f);
-                x.Result.transform.GetChild(2).GetComponent<ParticleSystemRenderer>().sharedMaterial = glassVFXMat;
-                stellarSwirlOrb.GetChild(0).GetComponent<ParticleSystemRenderer>().sharedMaterial = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Golem.matShockwave1_mat)).WaitForCompletion();
-                var stellarSwirlRing = x.Result.transform.GetChild(5).GetComponent<ParticleSystemRenderer>();
-                stellarSwirlRing.sharedMaterial = stellarWind;
-                stellarSwirlRing.mesh = ringMesh;
-            };
+            var stellarSwirlVortexEffectStar = stellarSwirlVortexEffect.transform.GetChild(0);
+            var stellarSwirlVortexEffectOrb = stellarSwirlVortexEffect.transform.GetChild(1);
+            stellarSwirlVortexEffectOrb.gameObject.AddComponent<RotateObject>().rotationSpeed = new Vector3(0, 30, 0);
+            stellarSwirlVortexEffectStar.GetComponent<MeshRenderer>().sharedMaterials = [stellarStarInteriorMat, stellarStarExteriorMat];
+            stellarSwirlVortexEffectGhostController.starScaleCurve = stellarSwirlVortexEffectStar.gameObject.AddComponent<ObjectScaleCurve>();
+            stellarSwirlVortexEffectGhostController.starScaleCurve.timeMax = 0.35f;
+            stellarSwirlVortexEffectGhostController.starScaleCurve.useOverallCurveOnly = true;
+            stellarSwirlVortexEffectGhostController.starScaleCurve.overallCurve = AnimationCurve.EaseInOut(0, 1f, 1f, 1.1f);
+            stellarSwirlVortexEffectGhostController.starScaleCurve.enabled = false;
+            stellarSwirlVortexEffectGhostController.starScaleCurve.resetOnDisable = true;
+            Material stellarSwirlVortexEffectOrbMat = new Material(AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Mage.matMageIce_mat)).WaitForCompletion());
+            stellarSwirlVortexEffectOrbMat.SetInt("_Cull", 0);
+            StellarSwirlProjectileGhost.upgradedOrbMaterial = new Material(stellarSwirlVortexEffectOrbMat);
+            stellarSwirlVortexEffectOrbMat.SetFloat("_FresnelBoost", 2f);
+            stellarSwirlVortexEffectOrbMat.SetColor("_Color", new Color(0.68f, 0.72f, 1f)); // for upgraded, don't change tint or fresnel boost
+            StellarSwirlProjectileGhost.orbMaterial = stellarSwirlVortexEffectOrbMat;
+            stellarSwirlVortexEffectGhostController.orbRenderer = stellarSwirlVortexEffectOrb.GetComponent<MeshRenderer>();
+            stellarSwirlVortexEffectGhostController.orbRenderer.sharedMaterial = stellarSwirlVortexEffectOrbMat;
+            stellarSwirlVortexEffectGhostController.orbScaleCurve = stellarSwirlVortexEffectOrb.gameObject.AddComponent<ObjectScaleCurve>();
+            stellarSwirlVortexEffectGhostController.orbScaleCurve.timeMax = 0.2f;
+            stellarSwirlVortexEffectGhostController.orbScaleCurve.useOverallCurveOnly = true;
+            stellarSwirlVortexEffectGhostController.orbScaleCurve.overallCurve = AnimationCurve.EaseInOut(0, 1f, 1f, 1.2f);
+            stellarSwirlVortexEffectGhostController.orbScaleCurve.enabled = false;
+            stellarSwirlVortexEffectGhostController.orbScaleCurve.resetOnDisable = true;
+            var stellarSwirlVortexEffectOrbCurve = stellarSwirlVortexEffectOrb.gameObject.AddComponent<ObjectScaleCurve>();
+            stellarSwirlVortexEffectOrbCurve.timeMax = 0.3f;
+            stellarSwirlVortexEffectOrbCurve.useOverallCurveOnly = true;
+            stellarSwirlVortexEffectOrbCurve.overallCurve = AnimationCurve.EaseInOut(0, 0.65f, 1f, 1f);
+            stellarSwirlVortexEffect.transform.GetChild(2).GetComponent<ParticleSystemRenderer>().sharedMaterial = glassVFXMat;
+            stellarSwirlVortexEffectOrb.GetChild(0).GetComponent<ParticleSystemRenderer>().sharedMaterial = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Golem.matShockwave1_mat)).WaitForCompletion();
+            var stellarSwirlRing = stellarSwirlVortexEffect.transform.GetChild(5).GetComponent<ParticleSystemRenderer>();
+            stellarSwirlRing.sharedMaterial = stellarWind;
+            stellarSwirlRing.mesh = ringMesh;
 
             AssetAsyncReferenceManager<GameObject>.LoadAsset(AssetReferences.stellarSwirlSpawnEffect).Completed += x =>
             {
@@ -1229,31 +1226,24 @@ namespace ElementalReactionsMod
         public static Material CreateVisionMaterial(AssetReferenceT<Texture> icon, AssetReferenceT<Texture> remapTex, float alphaBoost = 1f, bool smoothShading = true)
         {
             Material vision = new Material(Addressables.LoadAssetAsync<Shader>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Shaders.HGOpaqueCloudRemap_shader).WaitForCompletion());
-            vision.name = "ElementalReactionsVision";
+            vision.name = "matElementalReactionsVision";
             vision.EnableKeyword("EMISSIONFROMALBEDO");
             vision.EnableKeyword("DITHER");
             vision.EnableKeyword("USE_CLOUDS");
             vision.EnableKeyword("USE_UV1");
             vision.EnableKeyword("_EMISSION");
-            AssetAsyncReferenceManager<Texture>.LoadAsset(icon).Completed += x =>
-            {
-                vision.SetTexture(mainTexKey, x.Result);
-            };
-            AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC2_Chef.texChefOilDecalMask_png)).Completed += x =>
-            {
-                vision.SetTexture(cloud1TexKey, x.Result);
-                vision.SetTextureScale(cloud1TexKey, new Vector2(1, 0.3f));
-            };
-            AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX_ParticleMasks.texAlphaGradient2_png)).Completed += x =>
-            {
-                vision.SetTexture(cloud2TexKey, x.Result);
-                vision.SetTextureScale(cloud2TexKey, new Vector2(1, -1));
-                vision.SetTextureOffset(cloud2TexKey, new Vector2(0, 1.08f));
-            };
-            AssetAsyncReferenceManager<Texture>.LoadAsset(remapTex).Completed += x =>
-            {
-                vision.SetTexture(remapTexKey, x.Result);
-            };
+
+            vision.SetTexture(mainTexKey, AssetAsyncReferenceManager<Texture>.LoadAsset(icon).WaitForCompletion());
+
+            vision.SetTexture(cloud1TexKey, AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC2_Chef.texChefOilDecalMask_png)).WaitForCompletion());
+            vision.SetTextureScale(cloud1TexKey, new Vector2(1, 0.3f));
+
+            vision.SetTexture(cloud2TexKey, AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX_ParticleMasks.texAlphaGradient2_png)).WaitForCompletion());
+            vision.SetTextureScale(cloud2TexKey, new Vector2(1, -1));
+            vision.SetTextureOffset(cloud2TexKey, new Vector2(0, 1.08f));
+
+            vision.SetTexture(remapTexKey, AssetAsyncReferenceManager<Texture>.LoadAsset(remapTex).WaitForCompletion());
+
             vision.SetVector("_CutoffScroll", new Vector4(0, -1.5f, 0, 0));
             vision.SetFloat(alphaBoostKey, alphaBoost);
             vision.SetFloat("_Cutoff", 0f);
@@ -1265,7 +1255,7 @@ namespace ElementalReactionsMod
         private static void CreateGenericElementEffectMaterial()
         {
             genericElementEffectMaterial = new Material(Addressables.LoadAssetAsync<Shader>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Shaders.HGCloudRemap_shader).WaitForCompletion());
-            genericElementEffectMaterial.name = "ElementalReactionsElementIconVFX";
+            genericElementEffectMaterial.name = "matElementalReactionsElementIconVFX";
             genericElementEffectMaterial.EnableKeyword("CLOUDOFFSET");
             genericElementEffectMaterial.EnableKeyword("USE_CLOUDS");
             genericElementEffectMaterial.EnableKeyword("VERTEXCOLOR");

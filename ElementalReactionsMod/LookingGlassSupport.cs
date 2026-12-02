@@ -136,12 +136,30 @@ namespace ElementalReactionsMod
                 moonWheelQualityStatsDef.calculateValues = (master, stackCount) => new List<float>
                 {
                     moonWheelLunarDamagePerStack * Mathf.Max(master.inventory.GetItemCountWithQuality(Items.Items.moonWheel) - 1, 0),
-                    MoonWheelQualityLookingGlassChance(master)
+                    QualityLookingGlassChance(master, Items.Items.moonWheel)
                 };
                 items = QualitySupport.GetQualityItemIndices(Items.Items.moonWheel);
                 for (int i = 0; i < items.Length; i++)
                 {
                     ItemDefinitions.RegisterItemStatsDef(moonWheelQualityStatsDef, items[i]);
+                }
+
+                ItemStatsDef stellarLinchpinQualityStatsDef = new ItemStatsDef();
+                stellarLinchpinQualityStatsDef.descriptions.Add("Bonus Damage: ");
+                stellarLinchpinQualityStatsDef.valueTypes.Add(ItemStatsDef.ValueType.Damage);
+                stellarLinchpinQualityStatsDef.measurementUnits.Add(ItemStatsDef.MeasurementUnits.Percentage);
+                stellarLinchpinQualityStatsDef.descriptions.Add("Quality Upgrade Chance: ");
+                stellarLinchpinQualityStatsDef.valueTypes.Add(ItemStatsDef.ValueType.Damage);
+                stellarLinchpinQualityStatsDef.measurementUnits.Add(ItemStatsDef.MeasurementUnits.Percentage);
+                stellarLinchpinQualityStatsDef.calculateValues = (master, stackCount) => new List<float>
+                {
+                    stellarLinchpinStellarDamagePerStack * Mathf.Max(master.inventory.GetItemCountWithQuality(Items.Items.stellarLinchpin) - 1, 0),
+                    QualityLookingGlassChance(master, Items.Items.stellarLinchpin)
+                };
+                items = QualitySupport.GetQualityItemIndices(Items.Items.stellarLinchpin);
+                for (int i = 0; i < items.Length; i++)
+                {
+                    ItemDefinitions.RegisterItemStatsDef(stellarLinchpinQualityStatsDef, items[i]);
                 }
             }
         }
@@ -161,9 +179,9 @@ namespace ElementalReactionsMod
                     return instructorsTeaCupQualityMaxStacks *instructorsTeaCupQualityDamageIncrease * count.TotalQualityCount;
             }
         }
-        internal static float MoonWheelQualityLookingGlassChance(CharacterMaster master)
+        internal static float QualityLookingGlassChance(CharacterMaster master, ItemDef item)
         {
-            float chance = Mathf.Clamp01(QualitySupport.GetMoonWheelQualityChance(master.inventory) / 100f);
+            float chance = Mathf.Clamp01(QualitySupport.GetQualityChance(master.inventory, item) / 100f);
             if (master.luck == 0) return chance;
             if (master.luck > 0) return 1f - Mathf.Pow(1f - chance, master.luck + 1);
             else return 1f - Mathf.Pow(chance, Mathf.Abs(master.luck) + 1);

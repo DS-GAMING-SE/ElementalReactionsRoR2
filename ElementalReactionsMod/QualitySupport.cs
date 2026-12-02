@@ -33,6 +33,7 @@ namespace ElementalReactionsMod
 
             args.CreateItemQualityGroup(Items.Items.moonWheel);
 
+            args.CreateItemQualityGroup(Items.Items.stellarLinchpin);
 
             yield break;
         }
@@ -106,13 +107,13 @@ namespace ElementalReactionsMod
         {
             return uncommon + (rare * 2) + (epic * 3) + (legendary * 4);
         }
-        public static float GetMoonWheelQualityChance(this Inventory inventory)
+        public static float GetQualityChance(this Inventory inventory, ItemDef item)
         {
-            inventory.GetItemCountQualities(Items.Items.moonWheel, out int uncommon, out int rare, out int epic, out int legendary);
-            float chance = (uncommon * StaticValues.moonWheelQualityChancePerQuality);
-            chance += (rare * StaticValues.moonWheelQualityChancePerQuality * 2);
-            chance += (epic * StaticValues.moonWheelQualityChancePerQuality * 3);
-            chance += (legendary * StaticValues.moonWheelQualityChancePerQuality * 4);
+            inventory.GetItemCountQualities(item, out int uncommon, out int rare, out int epic, out int legendary);
+            float chance = (uncommon * StaticValues.chancePerQuality);
+            chance += (rare * StaticValues.chancePerQuality * 2);
+            chance += (epic * StaticValues.chancePerQuality * 3);
+            chance += (legendary * StaticValues.chancePerQuality * 4);
             return chance;
         }
         [MethodImpl(MethodImplOptions.NoOptimization | MethodImplOptions.NoInlining)]

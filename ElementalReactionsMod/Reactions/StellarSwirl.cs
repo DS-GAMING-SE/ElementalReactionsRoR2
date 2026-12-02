@@ -36,6 +36,12 @@ namespace ElementalReactionsMod.Reactions
             timer = StaticValues.stellarSwirlMaxDuration;
             stacks = ((float)projectileController.combo) / 10f;
             RoR2.Util.PlaySound("Play_seeker_skill1_fire_orb", gameObject);
+            if (ElementalReactionsPlugin.qualityModExists && projectileController.owner && projectileController.owner.TryGetComponent<CharacterBody>(out var characterBody) &&
+                characterBody.inventory && RoR2.Util.CheckRoll(characterBody.inventory.GetQualityChance(Items.Items.stellarLinchpin)))
+            {
+                stacks = Mathf.Max(stacks, StaticValues.stellarSwirlUpgradeStacks);
+                Upgrade();
+            }
         }
 
         public void OnDestroy()

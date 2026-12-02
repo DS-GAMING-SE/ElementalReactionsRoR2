@@ -64,6 +64,11 @@ namespace ElementalReactionsMod.Reactions
 
             if (!NetworkServer.active) return;
 
+            if (ElementalReactionsPlugin.qualityModExists && characterBody.inventory && RoR2.Util.CheckRoll(characterBody.inventory.GetQualityChance(Items.Items.stellarLinchpin)))
+            {
+                stacks = Math.Min(stacks + (StaticValues.stellarConductMaxStacks / 2), StaticValues.stellarConductMaxStacks);
+            }
+
             DamageTypeCombo damageType = DamageType.AOE;
             damageType.AddModdedDamageType(DamageTypes.elementalReactionDamageType);
             damageType.AddModdedDamageType(DamageTypes.stellarDamageType);
